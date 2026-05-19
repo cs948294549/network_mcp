@@ -17,7 +17,7 @@ python3 main.py
 ## 安装mcp方便调用
 ```text
 qwen code安装mcp
-qwen mcp add --name <名称> --url http://127.0.0.1:8000/sse
+qwen mcp add --name <名称> --url http://127.0.0.1:8000/mcp
 检查是否成功
 qwen mcp list
 
@@ -26,7 +26,7 @@ qwen mcp list
 qwen mcp remove notion
 
 claude code安装mcp
-claude mcp add --transport http <名称> http://127.0.0.1:8000/sse
+claude mcp add --header "Authorization: Bearer mcp-token-123" --transport http <名称>  http://127.0.0.1:8000/mcp
 检查是否成功
 claude mcp list
 

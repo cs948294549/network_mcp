@@ -1,5 +1,6 @@
-
-
+from functions.func_switch import run_cmd, get_vendor
+from functions.func_message import sendMessage
+from functions.func_cmdb import search_device_list
 
 
 # --------------------------
@@ -20,7 +21,7 @@ MCP_TOOLS_prompt = [
         }
     },
     {
-        "name": "get_device_info",
+        "name": "search_device_list",
         "description": "通过设备名或者描述信息，返回匹配的设备列表，获取设备IP地址",
         "inputSchema": {
             "type": "object",
@@ -32,11 +33,8 @@ MCP_TOOLS_prompt = [
     }
 ]
 
+
 MCP_TOOLS = {
     "run_cmd": run_cmd,
-    "get_device_info":get_device_info,
-    "get_k8s_server":getMasterList,
-    "get_k8s_nodes":getNodeByServer,
-    "get_k8s_pods":getPodByServer,
-    "get_k8s_pod_detail":getPodDetail,
+    "get_device_info": search_device_list,
 }

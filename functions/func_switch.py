@@ -1,10 +1,21 @@
 import requests
 import json
-from config import user_password
+from config import key, secret, identify
+
 
 def run_cmd(ip, cmds, vendor=None):
+    '''
+    执行命令接口
+    :param ip: 设备IP
+    :param cmds: 需要执行的命令
+    :param vendor: 厂商，需要使用接口获取
+    :return:
+    '''
     url = "http://192.168.170.252:8000/ssh/run_cmd"
-    headers = {}
+    headers = {
+        "key": key,
+        "secret": secret,
+    }
 
     filtered_cmds = []
     for cmd in cmds:
@@ -16,6 +27,7 @@ def run_cmd(ip, cmds, vendor=None):
     body = {
         "ip": ip,
         "cmds": filtered_cmds,
+        "identify": identify,
     }
     if vendor:
         body["vendor"] = vendor
@@ -30,7 +42,15 @@ def run_cmd(ip, cmds, vendor=None):
         msgs = "执行参数：\n ip: {}\n cmds:{}\n执行结果:接口调用失败，需要检查服务"
     return msgs
 
-
-if __name__ == '__main__':
-    aa1 = run_cmd("47.98.235.241",["sudo docker ps -a"], "debian")
-    print(aa1)
+def get_vendor(ip):
+    url = "http://192.168.170.252:8000/snmp/get_vender"
+    headers = {
+        "key": key,
+        "secret": secret,
+    }
+    body = {
+        "ip": ip,
+    }
+    resp = requests.post(url, headers=headers, json=body)
+    json_data = json.loads(resp.text)
+    return json_data

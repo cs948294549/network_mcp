@@ -34,28 +34,6 @@ def oauth2_required(f):
         return f(*args, **kwargs)
     return decorated
 
-# ======================
-# 【关键】MCP 标准 OAuth 发现接口（解决 404）
-# ======================
-@app.route("/.well-known/oauth-authorization-server")
-@app.route("/.well-known/openid-configuration")
-def oidc_discovery():
-    base_url = request.host_url.rstrip("/")
-    return {
-        "issuer": base_url,
-        "token_endpoint": f"{base_url}/token",
-        "authorization_endpoint": f"{base_url}/authorize",
-        "response_types_supported": ["token"],
-        "token_endpoint_auth_methods_supported": ["none"],
-    }
-
-@app.route("/.well-known/oauth-protected-resource")
-def oauth_protected_resource():
-    return jsonify({
-        "resource": "mcp-server",
-        "authorization_server": request.host_url + ".well-known/oauth-authorization-server"
-    })
-
 # --------------------------
 # 核心端点
 # --------------------------
