@@ -10,7 +10,8 @@ app = Flask(__name__)
 # 1. OAuth2 合法令牌（可配置多用户）
 # ======================
 VALID_OAUTH_TOKENS = {
-    "mcp-token-123": {"username": "admin", "user_id": 1},
+    "mcp-token-1": {"username": "admin1", "user_id": 1},
+    "mcp-token-2": {"username": "admin2", "user_id": 2},
 }
 
 # ======================
