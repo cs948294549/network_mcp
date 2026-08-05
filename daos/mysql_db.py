@@ -1,7 +1,7 @@
 import pymysql
 from configs.config import Config
 
-mysql_cfg = Config.mysql_zabbix
+mysql_cfg = Config.get("mysqldb_zabbix")
 
 class mysqldb_zabbix:
     def __init__(self):
