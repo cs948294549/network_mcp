@@ -1,7 +1,7 @@
 import requests
 import json
 
-BASE_URL = "http://127.0.0.1:8000/"
+BASE_URL = "http://10.143.170.1:8000/"
 
 def run_cmd(ip, cmds, vendor=None):
     '''
