@@ -15,7 +15,7 @@ MCP_TOOLS_prompt = [
             "properties": {
                 "ip": {"type": "string", "description": "交换机IP"},
                 "cmds": {"type": "array", "description": "需要执行的命令列表"},
-                "vendor": {"type": "string", "description": "设备厂商，没有获取到具体的信息就不填"},
+                "vendor": {"type": "string", "description": "设备厂商，没有获取到具体的信息就不填，可选[h3c/huawei/cisco_nx (nx系列)/cisco_xr(非nx系列)] "},
             },
             "required": ["ip", "cmds"]
         }
