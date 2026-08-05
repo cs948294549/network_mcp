@@ -4,7 +4,7 @@
 安装qwen-code
 npm install -g @qwen-code/qwen-code@latest
 qwen --version
-
+1
 安装claude-code
 https://www.runoob.com/claude-code/claude-code-install.html
 npm install -g @anthropic-ai/claude-code
