@@ -36,5 +36,5 @@ MCP_TOOLS_prompt = [
 
 MCP_TOOLS = {
     "run_cmd": run_cmd,
-    "get_device_info": search_device_list,
+    "search_device_list": search_device_list,
 }
