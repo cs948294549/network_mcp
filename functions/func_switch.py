@@ -1,7 +1,7 @@
 import requests
 import json
-from config import key, secret, identify
 
+BASE_URL = "http://127.0.0.1:8000/"
 
 def run_cmd(ip, cmds, vendor=None):
     '''
@@ -11,27 +11,22 @@ def run_cmd(ip, cmds, vendor=None):
     :param vendor: 厂商，需要使用接口获取
     :return:
     '''
-    url = "http://192.168.170.252:8000/ssh/run_cmd"
-    headers = {
-        "key": key,
-        "secret": secret,
-    }
+    url = BASE_URL + "ssh/run_cmd"
 
     filtered_cmds = []
     for cmd in cmds:
-        if cmd.lower().startswith('display') or cmd.lower().startswith('dis'):
+        if cmd.lower().strip().startswith('dis') or cmd.lower().strip().startswith('show'):
             filtered_cmds.append(cmd)
         else:
             return f"安全策略限制：只允许执行display开头的命令，当前命令 '{cmd}' 被拒绝"
 
     body = {
         "ip": ip,
-        "cmds": filtered_cmds,
-        "identify": identify,
+        "cmds": filtered_cmds
     }
     if vendor:
         body["vendor"] = vendor
-    resp = requests.post(url, headers=headers, json=body)
+    resp = requests.post(url, json=body)
     json_data = json.loads(resp.text)
     if json_data.get('code') == 0:
         _data = json_data.get('data')
@@ -43,14 +38,10 @@ def run_cmd(ip, cmds, vendor=None):
     return msgs
 
 def get_vendor(ip):
-    url = "http://192.168.170.252:8000/snmp/get_vender"
-    headers = {
-        "key": key,
-        "secret": secret,
-    }
+    url = BASE_URL + "snmp/get_vender"
     body = {
         "ip": ip,
     }
-    resp = requests.post(url, headers=headers, json=body)
+    resp = requests.post(url, json=body)
     json_data = json.loads(resp.text)
     return json_data

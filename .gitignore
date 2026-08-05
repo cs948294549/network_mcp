@@ -99,7 +99,7 @@ venv.bak/
 
 # mkdocs documentation
 /site
-config.py
+configs/config.py
 # mypy
 .mypy_cache/
 .idea/

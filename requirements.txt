@@ -1,0 +1,5 @@
+requests==2.31.0
+pymysql==1.1.0
+paramiko==2.10.4
+puresnmp==1.11.0
+flask==2.2.5
