@@ -45,3 +45,15 @@ def get_vendor(ip):
     resp = requests.post(url, json=body)
     json_data = json.loads(resp.text)
     return json_data
+
+def run_cmd_raw(ip, cmds, vendor=None):
+    url = BASE_URL + "ssh/run_cmd"
+
+    body = {
+        "ip": ip,
+        "cmds": cmds
+    }
+    if vendor:
+        body["vendor"] = vendor
+    resp = requests.post(url, json=body)
+    return resp.text

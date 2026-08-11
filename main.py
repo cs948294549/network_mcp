@@ -2,7 +2,7 @@ from flask import Flask, request, Response, jsonify
 import json
 from functools import wraps
 from functions.mcp_interface import MCP_TOOLS, MCP_TOOLS_prompt
-
+from functions.func_switch import run_cmd_raw
 
 app = Flask(__name__)
 
@@ -34,6 +34,19 @@ def oauth2_required(f):
         request.user = user
         return f(*args, **kwargs)
     return decorated
+
+@app.route("/run", methods=["POST"])
+@oauth2_required
+def run_cmd():
+    try:
+        data = request.json
+        ip = data.get('ip')
+        cmds = data.get('cmds', [])
+        vendor = data.get('vendor', None)
+        result = run_cmd_raw(ip, cmds, vendor=vendor)
+        return result
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
 
 # --------------------------
 # 核心端点
