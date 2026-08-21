@@ -22,11 +22,11 @@ MCP_TOOLS_prompt = [
     },
     {
         "name": "search_device_list",
-        "description": "通过设备名或者描述信息，返回匹配的设备列表，获取设备IP地址",
+        "description": "通过设备名、SN、IP等信息快速搜索设备，返回设备列表、ARP列表、LLDP信息、mac地址表、接口地址表等相关信息",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "search_key": {"type": "string", "description": "关键字"},
+                "search_key": {"type": "string", "description": "关键字对于设备可模糊匹配，如 dc19 csw"},
             },
             "required": ["search_key"]
         }
